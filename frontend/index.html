@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Judicial Case Scheduler - Complete Demo</title>
+
+  <!-- Google Fonts - Formal Judicial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Oswald:wght@500;700&family=Quattrocento:wght@400;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ============================================
+       JUDICIAL CASE SCHEDULER - INLINE DESIGN SYSTEM
+       Distinguished, Formal Judicial Interface
+       ============================================ */
+
+    :root {
+      /* === PRIMARY COLORS === */
+      --color-navy: #30364F;
+      --color-slate: #ACBAC4;
+      --color-beige: #E1D9BC;
+      --color-parchment: #F0F0DB;
+      --color-white: #FFFFFF;
+
+      /* === FUNCTIONAL STATUS COLORS === */
+      --color-success: #2D5F3F;
+      --color-warning: #8B6914;
+      --color-error: #7A2828;
+      --color-info: #3B5F7A;
+
+      /* === TEXT COLORS === */
+      --color-text-primary: #1A1F2E;
+      --color-text-secondary: #4A5568;
+      --color-text-muted: #718096;
+
+      /* === TYPOGRAPHY === */
+      --font-display: 'Cinzel', serif;
+      --font-body: 'Quattrocento', serif;
+      --font-accent: 'Oswald', sans-serif;
+
+      /* === SHADOWS === */
+      --shadow-sm: 0 2px 4px rgba(48, 54, 79, 0.08);
+      --shadow-md: 0 4px 12px rgba(48, 54, 79, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-parchment);
+      color: var(--color-text-primary);
+      line-height: 1.7;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--font-display);
+      color: var(--color-navy);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    h4,
+    h5,
+    h6 {
+      font-family: var(--font-accent);
+      color: var(--color-navy);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* === LAYOUT === */
+    .app-container {
+      display: flex;
+      height: 100%;
+    }
+
+    .sidebar {
+      width: 260px;
+      background-color: var(--color-navy);
+      border-right: 2px solid var(--color-beige);
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem;
+    }
+
+    .sidebar-logo {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-white);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      padding: 0.875rem 1rem;
+      margin-bottom: 0.5rem;
+      border-radius: 0;
+      color: rgba(255, 255, 255, 0.85);
+      font-family: var(--font-accent);
+      font-weight: 500;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-decoration: none;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-link:hover {
+      color: var(--color-white);
+      background-color: rgba(225, 217, 188, 0.15);
+      border-left-color: var(--color-beige);
+    }
+
+    .nav-link.active {
+      color: var(--color-navy);
+      background-color: var(--color-beige);
+      border-left-color: var(--color-beige);
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 2rem;
+      overflow-y: auto;
+      background-color: var(--color-parchment);
+    }
+
+    .top-bar {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid var(--color-slate);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* === BUTTONS === */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 32px;
+      border-radius: 0;
+      font-family: var(--font-accent);
+      font-weight: 700;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--color-navy);
+      color: var(--color-white);
+    }
+
+    .btn-primary:hover {
+      background-color: #3d4566;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      border: 2px solid var(--color-navy);
+      color: var(--color-navy);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(48, 54, 79, 0.08);
+    }
+
+    .btn-warning {
+      background-color: var(--color-warning);
+      color: var(--color-white);
+    }
+
+    /* === CARDS === */
+    .card {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-slate);
+      border-radius: 0;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.5rem;
+      transition: box-shadow 0.3s ease, transform 0.25s ease;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    /* === METRICS === */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .metric-card {
+      text-align: center;
+      padding: 2rem;
+      border-top: 3px solid var(--color-navy);
+    }
+
+    .metric-card:nth-child(1) {
+      border-top-color: var(--color-info);
+    }
+
+    .metric-card:nth-child(2) {
+      border-top-color: var(--color-success);
+    }
+
+    .metric-card:nth-child(3) {
+      border-top-color: var(--color-warning);
+    }
+
+    .metric-value {
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--color-navy);
+      line-height: 1;
+    }
+
+    .metric-label {
+      font-family: var(--font-accent);
+      color: var(--color-text-secondary);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-top: 0.5rem;
+    }
+
+    /* === FORMS === */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-accent);
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--color-navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      height: 48px;
+      padding: 14px 16px;
+      border: 1px solid var(--color-slate);
+      border-radius: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--color-navy);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(48, 54, 79, 0.1);
+    }
+
+    /* === BADGES === */
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 0;
+      font-family: var(--font-accent);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .badge-short {
+      background-color: var(--color-slate);
+      color: var(--color-navy);
+    }
+
+    .badge-long {
+      background-color: var(--color-navy);
+      color: var(--color-white);
+    }
+
+    .badge-active {
+      background-color: var(--color-info);
+      color: var(--color-white);
+    }
+
+    /* === GRID === */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    /* === UTILITIES === */
+    .hidden {
+      display: none !important;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .text-secondary {
+      color: var(--color-text-secondary);
+    }
+
+    .text-gold {
+      color: var(--color-beige);
+    }
+
+    .w-full {
+      width: 100%;
+    }
+
+    .alert {
+      padding: 1rem;
+      border-radius: 0;
+      margin-bottom: 1rem;
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 768px) {
+      .app-container {
+        flex-direction: column;
+        overflow: auto;
+      }
+
+      .sidebar {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        border-right: none;
+        border-bottom: 2px solid var(--color-beige);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .nav-link {
+        padding: 0.5rem 0.75rem;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        border-left: none;
+        border-bottom-color: var(--color-beige);
+      }
+
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .metric-value {
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <span class="text-gold" style="font-size: 1.8rem;">⚖️</span>
+        <span style="margin-left: 0.5rem;">JCS Portal</span>
+      </div>
+      <nav class="nav-links">
+        <a onclick="showView('dashboard')" id="nav-dashboard" class="nav-link active">Dashboard</a>
+        <a onclick="showView('register')" id="nav-register" class="nav-link">Register Case</a>
+        <a onclick="showView('admin')" id="nav-admin" class="nav-link">Judge Console</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content Areas -->
+    <main class="main-content">
+
+      <!-- VIEW: DASHBOARD -->
+      <div id="view-dashboard">
+        <header class="top-bar">
+          <div>
+            <h2>Court Complex Overview</h2>
+            <p class="text-secondary" id="session-clock">Session Time: 00:00:00</p>
+          </div>
+          <div style="display: flex; gap: 1rem;">
+            <input type="text" id="find-case-input" placeholder="Find Case (CIN or Name)" class="form-input"
+              style="width: 200px;">
+            <button onclick="findCase()" class="btn btn-secondary">Search</button>
+            <button onclick="showView('register')" class="btn btn-primary">+ New Filing</button>
+          </div>
+        </header>
+
+        <!-- Search Result Container -->
+        <div id="search-result" class="card hidden"
+          style="background-color: #f0f9ff; border-color: var(--color-emp); margin-bottom: 1.5rem;"></div>
+
+        <div class="metrics-grid">
+          <div class="card metric-card">
+            <div class="metric-value" id="stat-total-cases">0</div>
+            <div class="metric-label">Total Hearings Today</div>
+          </div>
+          <div class="card metric-card">
+            <div class="metric-value" id="stat-active-rooms">0/15</div>
+            <div class="metric-label">Active Courtrooms</div>
+          </div>
+          <div class="card metric-card">
+            <div class="metric-value" id="stat-capacity">0%</div>
+            <div class="metric-label">Complex Capacity</div>
+          </div>
+        </div>
+
+        <!-- COURTROOM GRID -->
+        <h3 style="margin-bottom: 1rem; color: var(--color-navy);">Live Courtroom Status (Tier 3 City Model)</h3>
+        <div class="grid-3" id="courtroom-grid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- VIEW: REGISTER CASE -->
+      <div id="view-register" class="hidden">
+        <header class="top-bar">
+          <div>
+            <h2>File New Hearing</h2>
+            <p class="text-secondary">System will assign the first available slot across 15 courtrooms.</p>
+          </div>
+        </header>
+
+        <div class="card" style="max-width: 800px; margin: 0 auto;">
+          <form id="register-form" onsubmit="handleCodeSubmit(event)">
+            <h4 style="margin-bottom: 1rem; color: var(--color-navy);">Defendant Information</h4>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" name="name" class="form-input" required placeholder="John Doe">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Case Number (CIN)</label>
+                <input type="text" name="caseNo" class="form-input" required placeholder="CIN-2024-XXXX">
+              </div>
+            </div>
+
+            <h4 style="margin-bottom: 1rem; margin-top: 1.5rem; color: var(--color-navy);">Hearing Details</h4>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Category</label>
+                <select name="category" class="form-select" onchange="updateCaseTypes(this.value)">
+                  <option value="short">Short Cases (Procedural)</option>
+                  <option value="long">Long Cases (Substantive)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Specific Case Type</label>
+                <select name="crimeType" id="case-type-select" class="form-select">
+                  <!-- Populated via JS -->
+                </select>
+              </div>
+            </div>
+
+            <div class="alert"
+              style="margin-top: 1rem; background: #fff3cd; color: #856404; padding: 1rem; border-radius: 4px;">
+              <strong>Notice:</strong> Long cases (>90m) will be scheduled for a max 90-minute session today.
+            </div>
+
+            <div style="text-align: right; margin-top: 2rem;">
+              <button type="button" onclick="showView('dashboard')" class="btn btn-secondary"
+                style="margin-right: 1rem;">Cancel</button>
+              <button type="submit" class="btn btn-primary">Schedule Hearing</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- NEW: Bug #1 Fix - Registrar Locked List -->
+        <div style="max-width: 800px; margin: 2rem auto;">
+          <h3
+            style="margin-bottom: 1rem; color: var(--color-navy); border-bottom: 2px solid var(--color-gold); padding-bottom: 0.5rem;">
+            Registrar Actions: Locked Cases
+          </h3>
+          <div id="registrar-locked-list" class="grid-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW: LOGIN (Judge Console) -->
+      <div id="view-login" class="hidden">
+        <div class="card" style="max-width: 400px; margin: 100px auto; text-align: center;">
+          <h2 style="margin-bottom: 1rem;">Judge Console Login</h2>
+          <p class="text-secondary" style="margin-bottom: 2rem;">Authorized Judges Only</p>
+          <form onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <input type="password" id="admin-password" class="form-input" placeholder="Judge Password" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-full">Login</button>
+            <button type="button" onclick="showView('dashboard')" class="btn btn-secondary w-full"
+              style="margin-top: 1rem;">Back to Dashboard</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- VIEW: REGISTRAR LOGIN -->
+      <div id="view-registrar-login" class="hidden">
+        <div class="card" style="max-width: 400px; margin: 100px auto; text-align: center;">
+          <h2 style="margin-bottom: 1rem;">Registrar Portal</h2>
+          <p class="text-secondary" style="margin-bottom: 2rem;">Authorized Registrars Only</p>
+          <form onsubmit="handleRegistrarLogin(event)">
+            <div class="form-group">
+              <input type="password" id="registrar-password" class="form-input" placeholder="Registrar Password"
+                required>
+            </div>
+            <button type="submit" class="btn btn-primary w-full">Login</button>
+            <button type="button" onclick="showView('dashboard')" class="btn btn-secondary w-full"
+              style="margin-top: 1rem;">Back to Dashboard</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- VIEW: ADMIN CONSOLE -->
+      <div id="view-admin" class="hidden">
+        <header class="top-bar">
+          <div>
+            <h2>Master Control (15 Rooms)</h2>
+            <p class="text-secondary">Manage sessions for the entire court complex.</p>
+          </div>
+          <div>
+            <button onclick="logout()" class="btn btn-secondary">Logout</button>
+          </div>
+        </header>
+
+        <div class="grid-3" id="admin-grid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    /* ---------------- CONFIG ---------------- */
+    const NUM_COURTROOMS = 15;
+    const DAY_START_HOUR = 9; // 9:00 AM
+    const MAX_DAILY_MINUTES = 450; // 7.5 Hours (9:00 AM - 4:30 PM)
+    const CASE_INTERVAL = 10; // 10-minute interval between cases
+
+    const CASE_TYPES = {
+      short: [
+        { name: "Bail Application", duration: 25 },
+        { name: "Directions / Mentions", duration: 10 },
+        { name: "Interim Injunction", duration: 90 },
+        { name: "Mutual Consent Divorce", duration: 20 },
+        { name: "Summary Judgment", duration: 60 }
+      ],
+      long: [
+        { name: "Complex Commercial", duration: 90 },
+        { name: "Serious Criminal Trial", duration: 90 },
+        { name: "Civil Property Partition", duration: 90 },
+        { name: "Constitutional / Writ", duration: 90 },
+        { name: "Labor Tribunal", duration: 90 }
+      ]
+    };
+
+    /* ---------------- BACKEND INTEGRATION ---------------- */
+    const API_BASE = "http://localhost:3000/api";
+
+    const AppState = {
+      courtrooms: [],
+      sessionStartTime: Date.now(),
+      caseTypes: {},
+      backendAvailable: false,
+
+      // Initialize 15 courtrooms client-side as fallback
+      initializeLocalCourtrooms() {
+        this.courtrooms = [];
+        for (let i = 1; i <= NUM_COURTROOMS; i++) {
+          this.courtrooms.push({
+            id: i,
+            name: `Courtroom ${i}`,
+            schedule: [],
+            minutesBooked: 0
+          });
+        }
+      },
+
+      async init() {
+        // First initialize local courtrooms as fallback
+        this.initializeLocalCourtrooms();
+        // Then try to sync with backend
+        await this.loadState();
+        // Render immediately
+        renderApp();
+      },
+
+      async loadState() {
+        try {
+          const res = await fetch(`${API_BASE}/state`);
+          const data = await res.json();
+          if (data.courtrooms && data.courtrooms.length > 0) {
+            this.courtrooms = data.courtrooms;
+            this.backendAvailable = true;
+          }
+          if (data.caseTypes) window.CASE_TYPES = data.caseTypes;
+        } catch (e) {
+          console.error("Backend not available, using local mode", e);
+          this.backendAvailable = false;
+          // Show notice but don't block functionality
+          const existingAlert = document.querySelector('.backend-alert');
+          if (!existingAlert) {
+            document.querySelector('.top-bar')?.insertAdjacentHTML('afterend',
+              `<div class="alert backend-alert" style="background: rgba(139, 105, 20, 0.1); border-left: 4px solid var(--color-warning); color: var(--color-warning); padding: 1rem; margin-bottom: 1rem;">
+                <strong>Offline Mode:</strong> Cases are stored locally. Start backend server for full functionality.
+              </div>`
+            );
+          }
+        }
+      },
+
+      // Action: Schedule Case (works both online and offline)
+      async scheduleCase(formData) {
+        // Try backend first
+        if (this.backendAvailable) {
+          try {
+            const res = await fetch(`${API_BASE}/schedule`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(formData)
+            });
+
+            const result = await res.json();
+            if (!res.ok) {
+              alert(result.error || "Scheduling Failed");
+              return null;
+            }
+
+            await this.loadState();
+            return result;
+          } catch (e) {
+            console.error("Backend scheduling failed, falling back to local", e);
+          }
+        }
+
+        // Local fallback scheduling
+        return this.scheduleLocalCase(formData);
+      },
+
+      // Local case scheduling (client-side)
+      scheduleLocalCase(formData) {
+        const category = formData.category || 'short';
+        const crimeType = formData.crimeType;
+        const caseNo = formData.caseNo;
+
+        // Check for duplicate case number
+        if (this.isCaseNumberDuplicate(caseNo)) {
+          alert(`Error: Case number "${caseNo}" already exists in the system. Please use a unique case number.`);
+          return null;
+        }
+
+        const caseTypes = CASE_TYPES[category] || [];
+        const caseInfo = caseTypes.find(t => t.name === crimeType);
+        // Use case-specific duration, or default based on category (90 for long, 30 for short)
+        const duration = caseInfo ? caseInfo.duration : (category === 'long' ? 90 : 30);
+
+        // Find courtroom with earliest available slot
+        let bestRoom = null;
+        let earliestStart = Infinity;
+
+        for (const room of this.courtrooms) {
+          const bookedMinutes = room.minutesBooked || 0;
+          if (bookedMinutes + duration <= MAX_DAILY_MINUTES) {
+            if (bookedMinutes < earliestStart) {
+              earliestStart = bookedMinutes;
+              bestRoom = room;
+            }
+          }
+        }
+
+        if (!bestRoom) {
+          alert("No available courtroom slots for today.");
+          return null;
+        }
+
+        // Create case entry
+        // Add interval if there are existing cases in this room
+        const hasExistingCases = bestRoom.schedule && bestRoom.schedule.length > 0;
+        const startTime = hasExistingCases ? bestRoom.minutesBooked + CASE_INTERVAL : bestRoom.minutesBooked;
+
+        const newCase = {
+          id: 'case_' + Date.now(),
+          caseNo: caseNo,
+          name: formData.name,
+          crimeType: crimeType,
+          category: category,
+          startTimeMinutes: startTime,
+          sessionDuration: duration,
+          estimatedDuration: duration, // Store original estimate
+          completed: false,
+          isLocked: false
+        };
+
+        bestRoom.schedule.push(newCase);
+        bestRoom.minutesBooked = startTime + duration; // Include interval in booking
+
+        return {
+          success: true,
+          room: bestRoom.name,
+          time: this.formatTime(newCase.startTimeMinutes),
+          case: newCase
+        };
+      },
+
+      // Helper: Check if case number already exists
+      isCaseNumberDuplicate(caseNo) {
+        if (!caseNo) return false;
+        const normalizedCaseNo = caseNo.trim().toLowerCase();
+        for (const room of this.courtrooms) {
+          if (room.schedule) {
+            const exists = room.schedule.some(c =>
+              c.caseNo && c.caseNo.trim().toLowerCase() === normalizedCaseNo
+            );
+            if (exists) return true;
+          }
+        }
+        return false;
+      },
+
+      // Action: Unlock Case (works both online and offline)
+      async unlockCase(roomId, caseId) {
+        if (this.backendAvailable) {
+          try {
+            const res = await fetch(`${API_BASE}/unlock`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ roomId, caseId })
+            });
+            if (res.ok) {
+              await this.loadState();
+              return;
+            }
+          } catch (e) { console.error(e); }
+        }
+        // Local fallback
+        this.unlockLocalCase(roomId, caseId);
+      },
+
+      // Local unlock (client-side)
+      unlockLocalCase(roomId, caseId) {
+        const room = this.courtrooms.find(r => r.id === roomId);
+        if (room) {
+          const caseItem = room.schedule.find(c => c.id === caseId);
+          if (caseItem) {
+            caseItem.isLocked = false;
+          }
+        }
+      },
+
+      // Action: Complete Case (works both online and offline)
+      async completeCaseInRoom(roomId, actualTimeInput) {
+        if (this.backendAvailable) {
+          try {
+            const res = await fetch(`${API_BASE}/complete`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ roomId, actualTime: actualTimeInput })
+            });
+
+            const result = await res.json();
+            if (!res.ok) {
+              alert(result.error);
+              return;
+            }
+            await this.loadState();
+            return;
+          } catch (e) { console.error(e); }
+        }
+        // Local fallback
+        this.completeLocalCase(roomId, actualTimeInput);
+      },
+
+      // Local completion (client-side) with time rebalancing
+      completeLocalCase(roomId, actualTimeInput) {
+        const room = this.courtrooms.find(r => r.id === roomId);
+        if (!room) return;
+
+        const activeCase = room.schedule.find(c => !c.completed && !c.isLocked);
+        if (!activeCase) return;
+
+        const actualTime = Number(actualTimeInput);
+        const estimatedTime = activeCase.estimatedDuration || activeCase.sessionDuration;
+        const timeDifference = actualTime - estimatedTime;
+
+        // Mark case as completed with actual duration
+        activeCase.completed = true;
+        activeCase.actualDuration = actualTime;
+
+        // Rebalance subsequent cases if there's a time difference
+        if (timeDifference !== 0) {
+          this.rebalanceCourtroom(room, activeCase, timeDifference);
+        }
+      },
+
+      // Rebalance all subsequent cases in a courtroom
+      rebalanceCourtroom(room, completedCase, timeDifference) {
+        // Find all cases that come after the completed case
+        const completedCaseEndTime = completedCase.startTimeMinutes + completedCase.actualDuration;
+
+        // Update start times for all subsequent incomplete cases
+        for (const c of room.schedule) {
+          if (c.id === completedCase.id) continue; // Skip the completed case
+          if (c.completed) continue; // Skip already completed cases
+
+          // If this case was scheduled after the completed case
+          if (c.startTimeMinutes >= completedCase.startTimeMinutes + completedCase.estimatedDuration) {
+            c.startTimeMinutes += timeDifference;
+          }
+        }
+
+        // Update room's total booked minutes
+        room.minutesBooked += timeDifference;
+      },
+
+      // Helper: Find Case (Client-side search on loaded state)
+      findCase(query) {
+        query = query.toLowerCase();
+        for (let r of this.courtrooms) {
+          if (!r.schedule) continue;
+          const found = r.schedule.find(c =>
+            (c.caseNo && c.caseNo.toLowerCase().includes(query)) ||
+            (c.name && c.name.toLowerCase().includes(query))
+          );
+          if (found) return { case: found, room: r };
+        }
+        return null;
+      },
+
+      // Helper: Format Time
+      formatTime(minutes) {
+        const date = new Date();
+        date.setHours(DAY_START_HOUR, 0, 0, 0);
+        date.setMinutes(date.getMinutes() + minutes);
+        return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+    };
+
+    /* ---------------- FRONTEND LOGIC ---------------- */
+
+    // Navigation
+    function showView(viewId) {
+      // Check Judge Console auth
+      if (viewId === 'admin' && !sessionStorage.getItem('jcs_auth')) {
+        showView('login');
+        return;
+      }
+
+      // Check Registrar auth for Register Case
+      if (viewId === 'register' && !sessionStorage.getItem('jcs_registrar_auth')) {
+        showView('registrar-login');
+        return;
+      }
+
+      // Hide all views
+      document.querySelectorAll('.main-content > div').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`view-${viewId}`).classList.remove('hidden');
+
+      // Update sidebar active highlight
+      document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+      const activeNav = document.getElementById(`nav-${viewId}`);
+      if (activeNav) {
+        activeNav.classList.add('active');
+      }
+
+      renderApp();
+    }
+
+    // Auth - Judge Console
+    function handleLogin(e) {
+      e.preventDefault();
+      if (document.getElementById('admin-password').value === 'admin123') {
+        sessionStorage.setItem('jcs_auth', 'true');
+        showView('admin');
+      } else {
+        alert("Invalid Password");
+      }
+    }
+
+    // Auth - Registrar Portal
+    function handleRegistrarLogin(e) {
+      e.preventDefault();
+      if (document.getElementById('registrar-password').value === 'rg123') {
+        sessionStorage.setItem('jcs_registrar_auth', 'true');
+        showView('register');
+      } else {
+        alert("Invalid Password");
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem('jcs_auth');
+      sessionStorage.removeItem('jcs_registrar_auth');
+      showView('dashboard');
+    }
+
+    // Form Submission (Updated for Validation Bug #3)
+    function handleCodeSubmit(e) {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData.entries());
+
+      // scheduleCase returns null if validation fails
+      const result = AppState.scheduleCase(data);
+
+      if (result) {
+        alert(`Filing Accepted!\n\nAssigned: ${result.room}\nTime: ${result.time}\n\nPlease arrive 15 minutes early.`);
+        e.target.reset();
+        showView('dashboard');
+      }
+    }
+
+    function updateCaseTypes(category) {
+      const select = document.getElementById('case-type-select');
+      select.innerHTML = '';
+      const types = CASE_TYPES[category] || [];
+      types.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t.name;
+        opt.innerText = `${t.name} (${t.duration}m)`;
+        select.appendChild(opt);
+      });
+    }
+
+    // Search (Updated for Clear Bug #2)
+    function findCase() {
+      const inputEl = document.getElementById('find-case-input');
+      const q = inputEl.value;
+      if (!q) return;
+
+      const res = AppState.findCase(q);
+      const container = document.getElementById('search-result');
+
+      if (res) {
+        const isDone = res.case.completed;
+        container.innerHTML = `
+            <div style="padding: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                   <h4 style="color: var(--color-navy); margin: 0;">${res.case.caseNo} - ${res.case.name}</h4>
+                   <p style="margin: 0.5rem 0 0 0;">
+                      <strong>${res.room.name}</strong> at <strong>${AppState.formatTime(res.case.startTimeMinutes)}</strong>
+                      (${res.case.sessionDuration}m session)
+                   </p>
+                </div>
+                <div>
+                   <span class="badge ${isDone ? 'badge-short' : 'badge-long'}">
+                      ${isDone ? 'COMPLETED' : 'SCHEDULED'}
+                   </span>
+                </div>
+                <!-- Bug #2: Close button clears search -->
+                <button onclick="closeSearch()" class="btn btn-secondary">Close</button>
+            </div>
+          `;
+        container.classList.remove('hidden');
+      } else {
+        alert("Case not found.");
+      }
+    }
+
+    // Bug #2 Fix: Helper to clear search
+    function closeSearch() {
+      document.getElementById('search-result').classList.add('hidden');
+      document.getElementById('find-case-input').value = '';
+    }
+
+    // Admin Actions
+    // Bug #1 Fix: Unlock (Moved to Registrar View)
+    async function attemptUnlock(roomId, caseId) {
+      if (confirm("Unlock this case for editing/completion?")) {
+        await AppState.unlockCase(roomId, caseId);
+        renderApp();
+      }
+    }
+
+    // Bug #4 Fix: Prompt for Actual Time
+    async function markRoomComplete(roomId) {
+      const actualTime = prompt("Enter Actual Duration (minutes):", "20");
+      if (actualTime && !isNaN(actualTime) && Number(actualTime) > 0) {
+        await AppState.completeCaseInRoom(roomId, actualTime);
+        renderApp();
+      } else if (actualTime !== null) {
+        alert("Invalid time entered.");
+      }
+    }
+
+    // Render
+    function renderApp() {
+      // 1. Stats
+      const totalCases = AppState.courtrooms.reduce((acc, r) => acc + r.schedule.length, 0);
+      const activeRooms = AppState.courtrooms.filter(r => r.schedule.some(c => !c.completed)).length;
+
+      document.getElementById('stat-total-cases').innerText = totalCases;
+      document.getElementById('stat-active-rooms').innerText = `${activeRooms}/${NUM_COURTROOMS}`;
+
+      // Bug #5 Fix: Hide Complex Capacity
+      const isAdmin = sessionStorage.getItem('jcs_auth') === 'true';
+      const capCard = document.getElementById('stat-capacity').parentElement;
+
+      // Safe check if element exists (it's inside metrics-grid)
+      if (capCard) {
+        if (isAdmin) {
+          capCard.style.display = 'block';
+          const totalCapacity = AppState.courtrooms.reduce((acc, r) => acc + r.minutesBooked, 0);
+          const maxCap = NUM_COURTROOMS * MAX_DAILY_MINUTES;
+          document.getElementById('stat-capacity').innerText = Math.round((totalCapacity / maxCap) * 100) + "%";
+        } else {
+          capCard.style.display = 'none';
+        }
+      }
+
+      // Clock
+      const diffMs = Date.now() - AppState.sessionStartTime;
+      const elapsedSecs = Math.floor(diffMs / 1000);
+      const h = Math.floor(elapsedSecs / 3600).toString().padStart(2, '0');
+      const m = Math.floor((elapsedSecs % 3600) / 60).toString().padStart(2, '0');
+      const s = (elapsedSecs % 60).toString().padStart(2, '0');
+      document.getElementById('session-clock').innerText = `Session Timer: ${h}:${m}:${s}`;
+
+      // 2. Dashboard Grid (15 Courtrooms)
+      const grid = document.getElementById('courtroom-grid');
+      grid.innerHTML = AppState.courtrooms.map(room => {
+        const activeCase = room.schedule.find(c => !c.completed);
+        const nextCase = room.schedule.find(c => !c.completed && c !== activeCase);
+
+        let statusHtml = `<span class="text-secondary">Idle</span>`;
+        let cardClass = "";
+
+        if (activeCase) {
+          statusHtml = `
+               <strong style="color: var(--color-navy); display: block;">${activeCase.caseNo}</strong>
+               <span style="font-size: 0.9rem;">${activeCase.crimeType}</span>
+               <div style="margin-top: 0.5rem; font-size: 0.8rem; background: #eef2f6; padding: 4px; border-radius: 4px;">
+                  Time: ${AppState.formatTime(activeCase.startTimeMinutes)}
+               </div>
+             `;
+          cardClass = "border-left: 4px solid var(--color-emp);";
+        } else if (room.schedule.length > 0) {
+          statusHtml = `<span class="text-secondary">All Done</span>`;
+        }
+
+        return `
+        <div class="card" style="${cardClass}">
+           <div class="card-header" style="margin-bottom: 0.5rem;">
+              <strong>${room.name}</strong>
+              <span class="badge ${activeCase ? 'badge-active' : 'badge-short'}">
+                ${activeCase ? 'IN SESSION' : 'FREE'}
+              </span>
+           </div>
+           
+           <div style="min-height: 80px; display: flex; flex-direction: column; justify-content: center;">
+              ${statusHtml}
+           </div>
+
+           ${nextCase ? `<div style="margin-top: 0.5rem; font-size: 0.8rem; text-align: right; color: #666;">Next: ${AppState.formatTime(nextCase.startTimeMinutes)}</div>` : ''}
+        </div>
+        `;
+      }).join('');
+
+      // 3. Registrar Locked List (Bug #1 Fix Location)
+      const registrarList = document.getElementById('registrar-locked-list');
+      if (registrarList) {
+        // Find all locked cases
+        let lockedCases = [];
+        AppState.courtrooms.forEach(r => {
+          r.schedule.forEach(c => {
+            if (c.isLocked && !c.completed) {
+              lockedCases.push({ ...c, roomName: r.name, roomId: r.id });
+            }
+          });
+        });
+
+        if (lockedCases.length === 0) {
+          registrarList.innerHTML = `<p class="text-secondary" style="grid-column: 1 / -1; text-align: center;">No locked cases found.</p>`;
+        } else {
+          registrarList.innerHTML = lockedCases.map(c => `
+                <div class="card" style="border-left: 4px solid var(--color-warning);">
+                   <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+                      <strong>${c.caseNo}</strong>
+                      <span class="badge badge-long">LOCKED</span>
+                   </div>
+                   <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">${c.name}</p>
+                   <p style="font-size: 0.8rem; color: #666;">${c.roomName} at ${AppState.formatTime(c.startTimeMinutes)}</p>
+                   <button onclick="attemptUnlock(${c.roomId}, '${c.id}')" class="btn btn-warning w-full" style="margin-top: 0.5rem; font-size: 0.8rem;">
+                      🔓 Unlock Case
+                   </button>
+                </div>
+              `).join('');
+        }
+      }
+
+      // 4. Admin Grid (Complete Buttons ONLY)
+      const adminGrid = document.getElementById('admin-grid');
+      if (adminGrid) {
+        adminGrid.innerHTML = AppState.courtrooms.map(room => {
+          const activeCase = room.schedule.find(c => !c.completed);
+
+          let actionBtn = `<button disabled class="btn btn-secondary w-full">No Active Case</button>`;
+
+          if (activeCase) {
+            if (activeCase.isLocked) {
+              // Judge sees Locked status, but CANNOT unlock.
+              actionBtn = `
+                     <button disabled class="btn btn-secondary w-full" style="opacity: 0.7; cursor: not-allowed;">
+                        🔒 Case Locked
+                     </button>`;
+            } else {
+              actionBtn = `
+                     <button onclick="markRoomComplete(${room.id})" class="btn btn-primary w-full">
+                        Mark Complete
+                     </button>`;
+            }
+          }
+
+          return `
+             <div class="card">
+                <h5>${room.name}</h5>
+                <p style="height: 40px; overflow: hidden; margin-bottom: 0.5rem;">${activeCase ? activeCase.caseNo : 'Idle'}</p>
+                ${actionBtn}
+                ${activeCase && !activeCase.isLocked ? '<div style="font-size: 0.8rem; color: green; margin-top: 5px; text-align: center;">Unlocked & Ready</div>' : ''}
+             </div>
+             `;
+        }).join('');
+      }
+    }
+
+    // Init
+    document.addEventListener('DOMContentLoaded', async () => {
+      await AppState.init();
+      updateCaseTypes('short'); // Default select
+
+      setInterval(renderApp, 1000); // 1s tick
+    });
+  </script>
+
+</body>
+
+</html>

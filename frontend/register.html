@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register New Case - Judicial Case Scheduler</title>
+
+    <!-- Google Fonts - Formal Judicial Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Oswald:wght@500;700&family=Quattrocento:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="layout-container">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <span class="text-gold" style="font-size: 1.8rem;">⚖️</span>
+                <span>JCS Portal</span>
+            </div>
+            <nav>
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="register.html" class="nav-link active">Register Case</a>
+                <a href="admin.html" class="nav-link">Judge Console</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div>
+                    <h2>Register New Case</h2>
+                    <p class="text-secondary">Enter details to schedule a new hearing.</p>
+                </div>
+            </header>
+
+            <div class="card" style="max-width: 800px; margin: 0 auto;">
+                <form id="register-form">
+
+                    <!-- Section: Defendant Info -->
+                    <h4 class="mb-4 text-navy"
+                        style="border-bottom: 2px solid var(--color-beige); padding-bottom: 0.75rem;">
+                        Defendant Information
+                    </h4>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Full Name <span
+                                    style="color: var(--color-error);">*</span></label>
+                            <input type="text" name="name" class="form-input" placeholder="e.g. John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Case Number (CIN) <span
+                                    style="color: var(--color-error);">*</span></label>
+                            <input type="text" name="caseNo" class="form-input" placeholder="e.g. CIN-2024-XXXX"
+                                required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Address</label>
+                        <textarea name="address" class="form-textarea" rows="2" placeholder="Residential Address"
+                            style="height: auto; min-height: 80px;"></textarea>
+                    </div>
+
+                    <!-- Section: Crime Details -->
+                    <h4 class="mb-4 text-navy"
+                        style="margin-top: 2rem; border-bottom: 2px solid var(--color-beige); padding-bottom: 0.75rem;">
+                        Crime & Arrest Details
+                    </h4>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Crime Category</label>
+                            <select name="crimeType" class="form-select">
+                                <option value="Theft">Theft / Larceny</option>
+                                <option value="Assault">Assault / Battery</option>
+                                <option value="Traffic">Traffic Violation</option>
+                                <option value="Property">Property Dispute</option>
+                                <option value="Fraud">Fraud / White Collar</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Date Committed</label>
+                            <input type="date" name="dateCommitted" class="form-input">
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Location of Incident</label>
+                            <input type="text" name="location" class="form-input" placeholder="City, District">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Arresting Officer</label>
+                            <input type="text" name="arrestingOfficer" class="form-input" placeholder="Officer Name">
+                        </div>
+                    </div>
+
+                    <!-- Section: Scheduling -->
+                    <h4 class="mb-4 text-navy"
+                        style="margin-top: 2rem; border-bottom: 2px solid var(--color-beige); padding-bottom: 0.75rem;">
+                        Hearing Schedule
+                    </h4>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Hearing Type</label>
+                            <select name="type" class="form-select" id="hearing-type">
+                                <option value="short">Short Hearing (~20 mins)</option>
+                                <option value="long">Long Hearing (~120 mins)</option>
+                            </select>
+                            <small class="text-secondary" style="display: block; margin-top: 0.5rem; font-size: 13px;">
+                                Short hearings are prioritized for quick resolution.
+                            </small>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Assign Judge (Optional)</label>
+                            <input type="text" name="judge" class="form-input" placeholder="Presiding Judge">
+                        </div>
+                    </div>
+
+                    <div class="flex-right"
+                        style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--color-slate);">
+                        <a href="index.html" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Submit Case</button>
+                    </div>
+
+                </form>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
